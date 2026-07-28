@@ -89,19 +89,21 @@ nameInput.addEventListener("input", () => {
 });
 
 // ---------- Paso 2: Dorsal ----------
-const jerseyDisplay = document.getElementById("jersey-display");
-const numberInput = document.getElementById("number-input");
+const jerseyInput = document.getElementById("jersey-input");
 
 function setNumber(n) {
   data.number = Math.min(99, Math.max(1, n));
-  jerseyDisplay.textContent = data.number;
-  numberInput.value = data.number;
+  jerseyInput.value = data.number;
 }
-document.getElementById("number-minus").addEventListener("click", () => setNumber(data.number - 1));
-document.getElementById("number-plus").addEventListener("click", () => setNumber(data.number + 1));
-numberInput.addEventListener("input", () => {
-  const v = parseInt(numberInput.value, 10);
-  setNumber(isNaN(v) ? 1 : v);
+jerseyInput.addEventListener("input", () => {
+  const digits = jerseyInput.value.replace(/\D/g, "").slice(0, 2);
+  jerseyInput.value = digits;
+  const v = parseInt(digits, 10);
+  data.number = isNaN(v) ? 0 : v;
+  updateNextButton();
+});
+jerseyInput.addEventListener("blur", () => {
+  setNumber(data.number || 1);
 });
 
 // ---------- Paso 3: Pie hábil ----------
@@ -127,23 +129,27 @@ function renderPositionDots() {
     g.setAttribute("class", "furbo-position-dot");
     g.setAttribute("transform", `translate(${p.x}, ${p.y})`);
 
+    const inner = document.createElementNS(svgNS, "g");
+    inner.setAttribute("class", "furbo-position-dot-inner");
+
     const circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("r", isSelected ? 20 : 17);
+    circle.setAttribute("r", isSelected ? 25 : 22);
     circle.setAttribute("fill", isSelected ? "#7c6cf6" : "#1b2036");
     circle.setAttribute("stroke", isSelected ? "#9284ff" : "var(--pitch-line)");
-    circle.setAttribute("stroke-width", "2");
+    circle.setAttribute("stroke-width", isSelected ? "2.5" : "2");
 
     const text = document.createElementNS(svgNS, "text");
     text.setAttribute("text-anchor", "middle");
-    text.setAttribute("dy", "4");
+    text.setAttribute("dy", "5");
     text.setAttribute("font-family", "Space Mono, monospace");
-    text.setAttribute("font-size", "10");
+    text.setAttribute("font-size", "13");
     text.setAttribute("font-weight", "700");
     text.setAttribute("fill", isSelected ? "#ffffff" : "#c7cbe0");
     text.textContent = p.short;
 
-    g.appendChild(circle);
-    g.appendChild(text);
+    inner.appendChild(circle);
+    inner.appendChild(text);
+    g.appendChild(inner);
     g.addEventListener("click", () => {
       data.position = p.id;
       renderPositionDots();
@@ -326,6 +332,12 @@ function generateClubOptions(playerCountryCode) {
   return picks;
 }
 
+function clubInitials(name) {
+  const words = name.replace(/[^\p{L}\s]/gu, "").split(/\s+/).filter(Boolean);
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+}
+
 function renderClubList() {
   const clubList = document.getElementById("club-list");
   clubList.innerHTML = "";
@@ -335,13 +347,10 @@ function renderClubList() {
     btn.className = "furbo-club-item";
     if (selectedClub && selectedClub.id === club.id) btn.classList.add("selected");
     btn.innerHTML = `
+      <div class="furbo-club-crest">${clubInitials(club.name)}</div>
       <div class="furbo-club-info">
-        <span class="furbo-club-name">${countryFlagFor(club.countryId)} ${club.name}</span>
+        <span class="furbo-club-name">${club.name}</span>
         <span class="furbo-club-league">${league ? league.name : ""}</span>
-      </div>
-      <div class="furbo-club-meta">
-        <span class="furbo-club-rep">${club.reputation}</span>
-        <span class="furbo-club-tier ${club.tier}">${club.tier}</span>
       </div>
     `;
     btn.addEventListener("click", () => {

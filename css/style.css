@@ -191,35 +191,32 @@ body::-webkit-scrollbar-thumb:hover {
 .furbo-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .furbo-jersey-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.furbo-jersey-number {
-  font-family: 'Space Mono', monospace;
-  font-weight: 700;
-  font-size: 88px;
-  line-height: 1;
-  color: var(--text);
-}
-.furbo-number-controls { display: flex; align-items: center; gap: 16px; }
-.furbo-number-btn {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: var(--panel-alt);
-  color: var(--text);
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.furbo-number-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
-.furbo-number-input {
-  width: 64px;
+.furbo-jersey-input {
+  width: 220px;
   text-align: center;
   font-family: 'Space Mono', monospace;
-  font-size: 20px;
-  padding: 8px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--panel-alt);
+  font-weight: 700;
+  font-size: 96px;
+  line-height: 1;
   color: var(--text);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border-strong);
+  padding: 8px 0 12px;
+  caret-color: var(--accent-strong);
+}
+.furbo-jersey-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+.furbo-jersey-input::-webkit-outer-spin-button,
+.furbo-jersey-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.furbo-jersey-input {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .furbo-foot-row { display: flex; gap: 14px; }
@@ -243,14 +240,26 @@ body::-webkit-scrollbar-thumb:hover {
 .furbo-foot-icon { font-size: 26px; }
 
 .furbo-pitch-wrap { display: flex; justify-content: center; }
-.furbo-pitch-label { text-align: center; font-size: 12.5px; color: var(--text-dim); margin-top: 8px; }
+.furbo-pitch-svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5)) drop-shadow(0 0 18px rgba(124,108,246,0.12));
+}
+.furbo-pitch-label { text-align: center; font-size: 12.5px; color: var(--text-dim); margin-top: 10px; }
 
-.furbo-position-dot circle { transition: r 0.1s ease, fill 0.15s ease, stroke 0.15s ease; cursor: pointer; }
+.furbo-position-dot { cursor: pointer; }
+.furbo-position-dot-inner {
+  transition: transform 0.15s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.furbo-position-dot:hover .furbo-position-dot-inner { transform: scale(1.14); }
 .furbo-position-dot text { pointer-events: none; }
 
 .furbo-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
 .furbo-actions.centered { justify-content: center; }
-.furbo-actions.centered .furbo-btn-primary { flex: 0 1 220px; }
+.furbo-actions.centered .furbo-btn-primary { flex: 1; }
 .furbo-btn {
   font-family: 'Inter', sans-serif;
   font-weight: 700;
@@ -311,7 +320,6 @@ body::-webkit-scrollbar-thumb:hover {
 .furbo-club-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   padding: 14px 14px;
   border-radius: 12px;
@@ -325,23 +333,22 @@ body::-webkit-scrollbar-thumb:hover {
 .furbo-club-item:hover { border-color: var(--border-strong); }
 .furbo-club-item.selected { border-color: var(--accent); background: var(--accent-soft); }
 
+.furbo-club-crest {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #4b3fd6);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(124,108,246,0.3);
+}
+
 .furbo-club-info { display: flex; flex-direction: column; gap: 3px; }
 .furbo-club-name { font-weight: 700; font-size: 14.5px; }
 .furbo-club-league { font-size: 11.5px; color: var(--text-dim); }
-
-.furbo-club-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.furbo-club-rep { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: var(--text-dim); }
-.furbo-club-tier {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  text-transform: uppercase;
-}
-.furbo-club-tier.grande { background: var(--accent-soft); color: var(--accent-strong); }
-.furbo-club-tier.medio { background: rgba(47,174,130,0.16); color: #3ecf99; }
-.furbo-club-tier.chico { background: rgba(255,255,255,0.08); color: var(--text-dim); }
 
 .hidden { display: none !important; }
 
