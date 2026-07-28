@@ -371,14 +371,6 @@ function showClubSelection(profile) {
   renderClubList();
 }
 
-document.getElementById("btn-reroll-clubs").addEventListener("click", () => {
-  const profile = loadProfile();
-  selectedClub = null;
-  document.getElementById("btn-confirm-club").disabled = true;
-  clubOptions = generateClubOptions(profile.country ? profile.country.code : null);
-  renderClubList();
-});
-
 document.getElementById("btn-confirm-club").addEventListener("click", () => {
   if (!selectedClub) return;
   const profile = loadProfile();
