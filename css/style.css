@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
   --bg: #0c0e17;
@@ -28,23 +28,22 @@ body {
 }
 
 .furbo-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   max-width: 480px;
   margin: 0 auto 22px;
 }
-.furbo-logo-icon {
-  width: 46px; height: 46px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), #4b3fd6);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 22px;
-  flex-shrink: 0;
-  box-shadow: 0 6px 18px rgba(124,108,246,0.35);
+.furbo-logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(38px, 10vw, 52px);
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 30%, var(--accent-strong) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
-.furbo-logo { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: 0.3px; }
-.furbo-tagline { font-size: 12.5px; color: var(--text-dim); margin-top: 2px; }
+.furbo-tagline { font-size: 13px; color: var(--text-dim); margin-top: 6px; }
 
 .furbo-steps {
   display: flex;
@@ -88,7 +87,7 @@ body {
   flex-direction: column;
 }
 
-.furbo-card-title { font-size: 19px; font-weight: 700; margin: 0 0 4px; }
+.furbo-card-title { font-family: 'Poppins', sans-serif; font-size: 19px; font-weight: 700; margin: 0 0 4px; }
 .furbo-card-sub { font-size: 12.5px; color: var(--text-dim); margin-bottom: 18px; }
 
 .furbo-body { flex: 1; }
@@ -117,6 +116,41 @@ body {
   max-height: 260px;
   overflow-y: auto;
   padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+.furbo-country-grid::-webkit-scrollbar {
+  width: 7px;
+}
+.furbo-country-grid::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px 0;
+}
+.furbo-country-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-strong), var(--accent));
+  border-radius: 999px;
+}
+.furbo-country-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-strong);
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg);
+}
+body::-webkit-scrollbar {
+  width: 9px;
+}
+body::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-strong), var(--accent));
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+body::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-strong);
 }
 .furbo-country-btn {
   display: flex;
@@ -215,6 +249,8 @@ body {
 .furbo-position-dot text { pointer-events: none; }
 
 .furbo-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.furbo-actions.centered { justify-content: center; }
+.furbo-actions.centered .furbo-btn-primary { flex: 0 1 220px; }
 .furbo-btn {
   font-family: 'Inter', sans-serif;
   font-weight: 700;

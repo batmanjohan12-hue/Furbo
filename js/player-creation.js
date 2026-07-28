@@ -194,7 +194,14 @@ function showStep(n) {
   document.querySelectorAll(".step").forEach((el) => {
     el.classList.toggle("active", parseInt(el.dataset.step, 10) === step);
   });
-  btnBack.style.visibility = step === 0 ? "hidden" : "visible";
+  const actions = document.querySelector(".furbo-actions");
+  if (step === 0) {
+    btnBack.style.display = "none";
+    actions.classList.add("centered");
+  } else {
+    btnBack.style.display = "inline-block";
+    actions.classList.remove("centered");
+  }
   if (step === 0) renderCountryGrid();
   if (step === 4) renderPositionDots();
   if (step === 5) renderSummary();
