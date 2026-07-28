@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Furbo — Modo Carrera</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="furbo-header">
+    <div class="furbo-logo-icon">⚽</div>
+    <div>
+      <p class="furbo-logo">Furbo</p>
+      <p class="furbo-tagline">Modo Carrera · Crear jugador</p>
+    </div>
+  </div>
+
+  <!-- Indicador de pasos -->
+  <div class="furbo-steps" id="steps-indicator"></div>
+
+  <!-- Wizard de creación -->
+  <div class="furbo-card" id="wizard-card">
+
+    <div class="step" data-step="0">
+      <p class="furbo-card-title">¿De qué país sos?</p>
+      <p class="furbo-card-sub">Esto define tu selección nacional</p>
+      <div class="furbo-body">
+        <input class="furbo-search" id="country-search" placeholder="Buscar país..." />
+        <div class="furbo-country-grid" id="country-grid"></div>
+      </div>
+    </div>
+
+    <div class="step" data-step="1">
+      <p class="furbo-card-title">¿Cómo te llamás?</p>
+      <p class="furbo-card-sub">Nombre y apellido de tu jugador</p>
+      <div class="furbo-body">
+        <input class="furbo-input" id="name-input" placeholder="Ej: Diego Fernández" maxlength="28" />
+      </div>
+    </div>
+
+    <div class="step" data-step="2">
+      <p class="furbo-card-title">Elegí tu dorsal</p>
+      <p class="furbo-card-sub">Número de camiseta (1-99)</p>
+      <div class="furbo-body furbo-jersey-wrap">
+        <div class="furbo-jersey-number" id="jersey-display">10</div>
+        <div class="furbo-number-controls">
+          <button class="furbo-number-btn" id="number-minus">−</button>
+          <input type="number" class="furbo-number-input" id="number-input" value="10" min="1" max="99" />
+          <button class="furbo-number-btn" id="number-plus">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" data-step="3">
+      <p class="furbo-card-title">¿Cuál es tu pie hábil?</p>
+      <p class="furbo-card-sub">El pie con el que pateás mejor</p>
+      <div class="furbo-body furbo-foot-row">
+        <button class="furbo-foot-btn" data-foot="izq">
+          <span class="furbo-foot-icon">🦶</span>
+          Izquierdo
+        </button>
+        <button class="furbo-foot-btn" data-foot="der">
+          <span class="furbo-foot-icon" style="transform: scaleX(-1); display:inline-block;">🦶</span>
+          Derecho
+        </button>
+      </div>
+    </div>
+
+    <div class="step" data-step="4">
+      <p class="furbo-card-title">Elegí tu posición</p>
+      <p class="furbo-card-sub">Tocá el punto en la cancha</p>
+      <div class="furbo-body">
+        <div class="furbo-pitch-wrap">
+          <svg viewBox="0 0 300 430" width="260" height="372">
+            <rect x="4" y="4" width="292" height="422" rx="10" fill="var(--pitch)" stroke="var(--pitch-line)" stroke-width="2" />
+            <line x1="4" y1="215" x2="296" y2="215" stroke="var(--pitch-line)" stroke-width="2" />
+            <circle cx="150" cy="215" r="40" fill="none" stroke="var(--pitch-line)" stroke-width="2" />
+            <rect x="70" y="4" width="160" height="55" fill="none" stroke="var(--pitch-line)" stroke-width="2" />
+            <rect x="70" y="371" width="160" height="55" fill="none" stroke="var(--pitch-line)" stroke-width="2" />
+            <g id="position-dots"></g>
+          </svg>
+        </div>
+        <p class="furbo-pitch-label" id="position-label">Sin posición elegida</p>
+      </div>
+    </div>
+
+    <div class="step" data-step="5">
+      <p class="furbo-card-title">Confirmá tu jugador</p>
+      <p class="furbo-card-sub">Revisá los datos antes de fichar</p>
+      <div class="furbo-body" id="summary-body"></div>
+    </div>
+
+    <div class="furbo-actions">
+      <button class="furbo-btn furbo-btn-secondary" id="btn-back">Atrás</button>
+      <button class="furbo-btn furbo-btn-primary" id="btn-next">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- Tarjeta: ya existe un jugador guardado -->
+  <div class="furbo-card hidden" id="existing-card">
+    <div class="furbo-badge">GUARDADO</div>
+    <p class="furbo-card-title">Ya tenés un jugador</p>
+    <p class="furbo-card-sub">Retomá tu carrera o empezá una nueva</p>
+    <div class="furbo-body" id="existing-summary"></div>
+    <div class="furbo-existing-actions">
+      <button class="furbo-btn furbo-btn-primary" id="btn-continue">Continuar con este jugador</button>
+      <button class="furbo-btn furbo-btn-secondary" id="btn-new-from-existing">Empezar una carrera nueva</button>
+    </div>
+  </div>
+
+  <!-- Tarjeta: jugador recién fichado -->
+  <div class="furbo-card hidden" id="confirmed-card">
+    <div class="furbo-badge">FICHADO</div>
+    <p class="furbo-card-title" id="confirmed-name"></p>
+    <p class="furbo-card-sub" id="confirmed-sub"></p>
+    <div class="furbo-body" id="confirmed-summary"></div>
+    <div class="furbo-existing-actions">
+      <button class="furbo-btn furbo-btn-primary" id="btn-choose-club">Elegir club de la cantera →</button>
+      <button class="furbo-btn furbo-btn-secondary" id="btn-new-from-confirmed">Empezar de nuevo</button>
+    </div>
+  </div>
+
+  <script src="js/player-data.js"></script>
+  <script src="js/player-creation.js"></script>
+</body>
+</html>
