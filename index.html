@@ -118,6 +118,31 @@
     </div>
   </div>
 
+  <!-- Selección de club de cantera -->
+  <div class="furbo-card hidden" id="club-selection-card">
+    <p class="furbo-card-title">Elegí tu club de cantera</p>
+    <p class="furbo-card-sub">Estos clubes se fijaron en vos. Elegí dónde empezar tu carrera.</p>
+    <div class="furbo-body">
+      <div class="furbo-club-list" id="club-list"></div>
+    </div>
+    <div class="furbo-existing-actions">
+      <button class="furbo-btn furbo-btn-primary" id="btn-confirm-club" disabled>Firmar con este club</button>
+      <button class="furbo-btn furbo-btn-secondary" id="btn-reroll-clubs">Ver otras opciones</button>
+    </div>
+  </div>
+
+  <!-- Pantalla de inicio de carrera -->
+  <div class="furbo-card hidden" id="career-start-card">
+    <div class="furbo-badge">TEMPORADA 1</div>
+    <p class="furbo-card-title" id="career-start-name"></p>
+    <p class="furbo-card-sub" id="career-start-sub"></p>
+    <div class="furbo-body" id="career-start-summary"></div>
+    <div class="furbo-existing-actions">
+      <button class="furbo-btn furbo-btn-primary" id="btn-start-season">Comenzar temporada →</button>
+    </div>
+  </div>
+
+  <script src="js/teams-data.js"></script>
   <script src="js/player-data.js"></script>
   <script src="js/player-creation.js"></script>
 </body>

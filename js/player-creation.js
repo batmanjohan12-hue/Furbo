@@ -276,6 +276,8 @@ function startNewCareer() {
   document.querySelectorAll(".furbo-foot-btn").forEach((b) => b.classList.remove("selected"));
   existingCard.classList.add("hidden");
   confirmedCard.classList.add("hidden");
+  document.getElementById("club-selection-card").classList.add("hidden");
+  document.getElementById("career-start-card").classList.add("hidden");
   wizardCard.classList.remove("hidden");
   stepsIndicator.classList.remove("hidden");
   showStep(0);
@@ -288,7 +290,113 @@ document.getElementById("btn-continue").addEventListener("click", () => {
   showConfirmedCard(profile);
 });
 document.getElementById("btn-choose-club").addEventListener("click", () => {
-  alert("Acá seguiría: elegir club de la cantera →");
+  const profile = loadProfile();
+  showClubSelection(profile);
+});
+
+// ---------- Selección de club de cantera ----------
+let clubOptions = [];
+let selectedClub = null;
+
+function countryFlagFor(countryId) {
+  const c = COUNTRIES.find((x) => x.code.toLowerCase() === countryId);
+  return c ? c.flag : "🏳️";
+}
+
+function generateClubOptions(playerCountryCode) {
+  const nonElite = TEAMS.filter((t) => t.tier !== "elite");
+  const countryId = playerCountryCode ? playerCountryCode.toLowerCase() : null;
+  const homeClubs = countryId ? nonElite.filter((t) => t.countryId === countryId) : [];
+  const otherClubs = nonElite.filter((t) => !homeClubs.includes(t));
+
+  function pickRandom(arr, n) {
+    const copy = [...arr];
+    const out = [];
+    while (out.length < n && copy.length > 0) {
+      const i = Math.floor(Math.random() * copy.length);
+      out.push(copy.splice(i, 1)[0]);
+    }
+    return out;
+  }
+
+  const picks = homeClubs.length > 0
+    ? [...pickRandom(homeClubs, 3), ...pickRandom(otherClubs, 3)]
+    : pickRandom(nonElite, 6);
+
+  return picks;
+}
+
+function renderClubList() {
+  const clubList = document.getElementById("club-list");
+  clubList.innerHTML = "";
+  clubOptions.forEach((club) => {
+    const league = LEAGUES.find((l) => l.id === club.leagueId);
+    const btn = document.createElement("button");
+    btn.className = "furbo-club-item";
+    if (selectedClub && selectedClub.id === club.id) btn.classList.add("selected");
+    btn.innerHTML = `
+      <div class="furbo-club-info">
+        <span class="furbo-club-name">${countryFlagFor(club.countryId)} ${club.name}</span>
+        <span class="furbo-club-league">${league ? league.name : ""}</span>
+      </div>
+      <div class="furbo-club-meta">
+        <span class="furbo-club-rep">${club.reputation}</span>
+        <span class="furbo-club-tier ${club.tier}">${club.tier}</span>
+      </div>
+    `;
+    btn.addEventListener("click", () => {
+      selectedClub = club;
+      document.getElementById("btn-confirm-club").disabled = false;
+      renderClubList();
+    });
+    clubList.appendChild(btn);
+  });
+}
+
+function showClubSelection(profile) {
+  confirmedCard.classList.add("hidden");
+  document.getElementById("club-selection-card").classList.remove("hidden");
+  selectedClub = null;
+  document.getElementById("btn-confirm-club").disabled = true;
+  clubOptions = generateClubOptions(profile.country ? profile.country.code : null);
+  renderClubList();
+}
+
+document.getElementById("btn-reroll-clubs").addEventListener("click", () => {
+  const profile = loadProfile();
+  selectedClub = null;
+  document.getElementById("btn-confirm-club").disabled = true;
+  clubOptions = generateClubOptions(profile.country ? profile.country.code : null);
+  renderClubList();
+});
+
+document.getElementById("btn-confirm-club").addEventListener("click", () => {
+  if (!selectedClub) return;
+  const profile = loadProfile();
+  const league = LEAGUES.find((l) => l.id === selectedClub.leagueId);
+  profile.club = selectedClub;
+  profile.league = league || null;
+  saveProfile(profile);
+  showCareerStart(profile);
+});
+
+function showCareerStart(profile) {
+  document.getElementById("club-selection-card").classList.add("hidden");
+  document.getElementById("career-start-card").classList.remove("hidden");
+  document.getElementById("career-start-name").textContent = profile.name;
+  document.getElementById("career-start-sub").textContent =
+    `${profile.club.name} · ${profile.league ? profile.league.name : ""}`;
+  document.getElementById("career-start-summary").innerHTML = `
+    <div class="furbo-summary-row"><span>Posición</span><span>${profile.positionLabel}</span></div>
+    <div class="furbo-summary-row"><span>Dorsal</span><span>#${profile.number}</span></div>
+    <div class="furbo-summary-row"><span>Edad</span><span>${profile.age} años</span></div>
+    <div class="furbo-summary-row"><span>OVR</span><span>${profile.ovr}</span></div>
+    <div class="furbo-summary-row"><span>Club</span><span>${profile.club.name}</span></div>
+  `;
+}
+
+document.getElementById("btn-start-season").addEventListener("click", () => {
+  alert("Acá seguiría: el motor de temporadas →");
 });
 
 // ---------- Inicio ----------
